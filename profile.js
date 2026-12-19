@@ -69,13 +69,11 @@
     $('name').textContent = data.name || '';
     $('tagline').textContent = data.tagline || '';
     $('hero-summary').textContent = data.heroValue || '';
-    $('location').textContent = data.location || '';
     $('about-text').textContent = data.about || '';
     $('contact-intro').textContent = 'For software engineering, cybersecurity, architecture, assurance, or delivery-focused work, get in touch.';
     $('footer-text').textContent = `© ${new Date().getFullYear()} ${data.name || ''}`;
 
     const highlights = arr(data.highlights);
-    $('hero-stats').innerHTML = highlights.slice(0, 3).map((item) => `<div class="stat-card rounded-2xl p-4"><p class="text-sm leading-6 text-white/85">${esc(item)}</p></div>`).join('');
 
     $('value-points').innerHTML = highlights.slice(0, 4).map((item) => `<div class="border-b border-border pb-4 last:border-0 last:pb-0"><p class="leading-7 text-muted-foreground">${esc(item)}</p></div>`).join('');
 
