@@ -224,9 +224,26 @@
     });
   }
 
+  function setupNairobiClock() {
+    const clock = $('nairobi-local-time');
+    if (!clock) return;
+    const formatter = new Intl.DateTimeFormat('en-KE', {
+      timeZone: 'Africa/Nairobi',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+    const update = () => {
+      clock.textContent = formatter.format(new Date()) + ' EAT';
+    };
+    update();
+    window.setInterval(update, 30000);
+  }
+
   async function init() {
     setupTheme();
     setupContact();
+    setupNairobiClock();
     try {
       data = await loadProfile();
 
