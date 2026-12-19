@@ -133,9 +133,43 @@
   }
 
   function renderCredentials() {
-    $('certifications-container').innerHTML = arr(data.certifications).map((x) => `<div class="surface-card rounded-[1.25rem] p-4 shadow-card"><p class="section-kicker">Credential</p><p class="mt-2 font-semibold">${esc(x)}</p></div>`).join('');
+    const strathmoreLogo = 'https://www.strathmore.edu/wp-content/uploads/2020/02/strathmore-logo.png';
+    const isacaLogo = 'https://www.isaca.org/-/media/images/isacadotorg/logos/isaca-logo.svg';
+    const safeLogo = (value) => {
+      const url = String(value || '').trim();
+      return /^(https:\/\/|\.\.\/|\.\/|\/)/i.test(url) ? url : '';
+    };
+    const logoMarkup = (url, alt) => {
+      const src = safeLogo(url);
+      return src
+        ? `<div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white p-1.5"><img src="${esc(src)}" alt="${esc(alt)} logo" class="h-full w-full object-contain" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('div').remove()"></div>`
+        : '';
+    };
+    const educationLogo = (item) => {
+      if (item.logo || item.logoUrl) return item.logo || item.logoUrl;
+      const institution = String(item.institution || item.school || '').toLowerCase();
+      if (institution.includes('strathmore')) return strathmoreLogo;
+      return '';
+    };
+    const certificationLogo = (item) => {
+      if (item && typeof item === 'object' && (item.logo || item.logoUrl)) return item.logo || item.logoUrl;
+      const name = String(item && typeof item === 'object' ? (item.name || item.title || item.certification || '') : item).toLowerCase();
+      if (/\b(cisa|cism|crisc|cdpse|isaca)\b/.test(name)) return isacaLogo;
+      return '';
+    };
+
+    $('certifications-container').innerHTML = arr(data.certifications).map((item) => {
+      const name = item && typeof item === 'object' ? (item.name || item.title || item.certification || '') : item;
+      const issuer = item && typeof item === 'object' ? (item.issuer || item.institution || '') : '';
+      return `<div class="surface-card rounded-xl p-4"><div class="flex items-center gap-4">${logoMarkup(certificationLogo(item), issuer || name)}<div class="min-w-0"><p class="text-sm font-semibold leading-6">${esc(name)}</p>${issuer ? `<p class="mt-1 text-xs text-muted-foreground">${esc(issuer)}</p>` : ''}</div></div></div>`;
+    }).join('');
+
     const education = arr(data.education);
-    $('education-container').innerHTML = education.length ? education.map((item) => `<div class="surface-card rounded-[1.25rem] p-4 shadow-card"><p class="section-kicker">${esc(item.institution || item.school || '')}</p><p class="mt-2 font-semibold">${esc(item.degree || item.title || item.program || item)}</p></div>`).join('') : '<p class="text-muted-foreground">Education details available on request.</p>';
+    $('education-container').innerHTML = education.length ? education.map((item) => {
+      const institution = item && typeof item === 'object' ? (item.institution || item.school || '') : '';
+      const degree = item && typeof item === 'object' ? (item.degree || item.title || item.program || '') : item;
+      return `<div class="surface-card rounded-xl p-4"><div class="flex items-center gap-4">${logoMarkup(item && typeof item === 'object' ? educationLogo(item) : '', institution)}<div class="min-w-0">${institution ? `<p class="text-xs font-bold uppercase tracking-wider text-primary">${esc(institution)}</p>` : ''}<p class="mt-1 font-semibold leading-6">${esc(degree)}</p></div></div></div>`;
+    }).join('') : '<p class="text-muted-foreground">Education details available on request.</p>';
   }
 
   function setupFilters() {
