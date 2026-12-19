@@ -79,7 +79,6 @@
 
     const tracks = arr(data.careerTracks);
     $('focus-areas').innerHTML = tracks.map((track) => `<span class="focus-chip text-sm font-semibold text-white">${esc(track.label || track.title)}</span>`).join('');
-    $('hero-certifications').innerHTML = arr(data.certifications).slice(0, 3).map((item) => `<div class="rounded-xl bg-white/10 p-3">${esc(item)}</div>`).join('');
 
     $('value-points').innerHTML = highlights.slice(0, 6).map((item) => `<div class="rounded-2xl border border-border bg-white/50 p-4 dark:bg-slate-900/40"><p class="font-semibold">${esc(item)}</p></div>`).join('');
 
