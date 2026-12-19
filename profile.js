@@ -21,6 +21,50 @@
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const arr = (value) => Array.isArray(value) ? value : [];
 
+  function setupProfileMenu() {
+    const toggle = $('profileMenuToggle');
+    const menu = $('profileMenu');
+    const links = $('profileMenuLinks');
+    if (!toggle || !menu || !links) return;
+
+    const sections = [
+      { id: 'about', label: 'About', available: Boolean(data.about) },
+      { id: 'experience', label: 'Experience', available: arr(data.experience).length > 0 },
+      { id: 'projects', label: 'Projects', available: arr(data.projects).length > 0 },
+      { id: 'skills', label: 'Skills', available: arr(data.skills).length > 0 },
+      { id: 'credentials', label: 'Credentials', available: arr(data.certifications).length > 0 || arr(data.education).length > 0 },
+      { id: 'contact', label: 'Contact', available: Boolean(data.contact) }
+    ].filter((section) => section.available);
+
+    links.innerHTML = sections.map((section) =>
+      `<a href="#${section.id}" class="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/60"><span>${section.label}</span><span aria-hidden="true" class="text-white/40">↗</span></a>`
+    ).join('');
+
+    const close = () => {
+      menu.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open profile menu');
+    };
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      menu.classList.toggle('hidden', isOpen);
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Open profile menu' : 'Close profile menu');
+    });
+    links.addEventListener('click', (event) => {
+      if (event.target.closest('a')) close();
+    });
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        close();
+        toggle.focus();
+      }
+    });
+  }
+
   function renderHero() {
     $('name').textContent = data.name || '';
     $('tagline').textContent = data.tagline || '';
@@ -180,6 +224,7 @@
       $('hero-summary').textContent = 'The profile could not be loaded. Please open this page over HTTPS in an up-to-date browser.';
       return;
     }
+    setupProfileMenu();
     renderHero();
     renderExperience('all');
     renderProjects('all');
