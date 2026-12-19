@@ -79,8 +79,12 @@
   <header id="top" class="relative overflow-hidden bg-hero-gradient text-white">
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.14),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.12),transparent_18%)]"></div>
     <div class="relative mx-auto max-w-6xl px-4 py-8">
-      <div class="glass-panel mb-12 flex items-center justify-between rounded-full px-4 py-3">
-        <a href="#top" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 font-display text-sm font-bold tracking-[0.2em] text-white">CW</a>
+      <div class="glass-panel relative mb-12 flex items-center justify-between rounded-full px-4 py-3">
+        <button id="profileMenuToggle" type="button" aria-label="Open profile menu" aria-controls="profileMenu" aria-expanded="false" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 font-display text-sm font-bold tracking-[0.2em] text-white transition hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white/70">CW</button>
+        <div id="profileMenu" class="absolute left-0 top-full z-30 mt-3 hidden w-64 rounded-2xl border border-white/15 bg-slate-950/95 p-3 text-white shadow-2xl backdrop-blur-xl" aria-label="Profile sections">
+          <div class="mb-2 flex items-center justify-between px-3 py-2"><span class="text-xs font-bold uppercase tracking-[0.2em] text-white/50">Explore profile</span><span aria-hidden="true" class="text-lg">☰</span></div>
+          <nav id="profileMenuLinks" class="space-y-1"></nav>
+        </div>
         <nav class="hidden items-center gap-5 text-sm font-semibold text-white/80 md:flex">
           <a href="#about" class="hover:text-white transition">About</a>
           <a href="#experience" class="hover:text-white transition">Experience</a>
