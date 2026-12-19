@@ -68,7 +68,7 @@
   function renderHero() {
     $('name').textContent = data.name || '';
     $('tagline').textContent = data.tagline || '';
-    $('hero-summary').textContent = data.about || '';
+    $('hero-summary').textContent = data.heroValue || '';
     $('location').textContent = data.location || '';
     $('about-text').textContent = data.about || '';
     $('contact-intro').textContent = 'For software engineering, cybersecurity, architecture, assurance, or delivery-focused work, get in touch.';
@@ -77,10 +77,7 @@
     const highlights = arr(data.highlights);
     $('hero-stats').innerHTML = highlights.slice(0, 3).map((item) => `<div class="stat-card rounded-2xl p-4"><p class="text-sm leading-6 text-white/85">${esc(item)}</p></div>`).join('');
 
-    const tracks = arr(data.careerTracks);
-    $('focus-areas').innerHTML = tracks.map((track) => `<span class="focus-chip text-sm font-semibold text-white">${esc(track.label || track.title)}</span>`).join('');
-
-    $('value-points').innerHTML = highlights.slice(0, 6).map((item) => `<div class="rounded-2xl border border-border bg-white/50 p-4 dark:bg-slate-900/40"><p class="font-semibold">${esc(item)}</p></div>`).join('');
+    $('value-points').innerHTML = highlights.slice(0, 4).map((item) => `<div class="border-b border-border pb-4 last:border-0 last:pb-0"><p class="leading-7 text-muted-foreground">${esc(item)}</p></div>`).join('');
 
     $('contact-links').innerHTML = [
       data.contact?.email ? `<a class="block rounded-xl border border-border p-4 font-semibold hover:border-primary" href="mailto:${esc(data.contact.email)}">${esc(data.contact.email)}</a>` : '',
@@ -97,13 +94,13 @@
   function renderExperience(filter = 'all') {
     const jobs = arr(data.experience).filter((job) => filter === 'all' || String(job.category || 'software').toLowerCase() === filter);
     $('experience-container').innerHTML = jobs.map((job) => `
-      <article class="surface-card rounded-[1.75rem] p-6 shadow-card">
+      <article class="surface-card rounded-xl p-6">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div><p class="section-kicker">${esc(job.category === 'cyber' ? 'Cybersecurity' : 'Software Engineering')}</p><h3 class="mt-2 font-display text-2xl font-semibold">${esc(job.title)}</h3><p class="mt-1 font-semibold text-primary">${esc(job.company)}</p></div>
           <div class="text-sm text-muted-foreground sm:text-right"><p>${esc(job.dates)}</p><p>${esc(job.location)}</p></div>
         </div>
-        <ul class="mt-5 space-y-2 text-muted-foreground">${arr(job.responsibilities).map((x) => `<li class="flex gap-2"><span class="text-primary">•</span><span>${esc(x)}</span></li>`).join('')}</ul>
-        ${arr(job.achievements).length ? `<div class="mt-5"><p class="font-semibold">Selected achievements</p><ul class="mt-2 space-y-2 text-muted-foreground">${arr(job.achievements).map((x) => `<li class="flex gap-2"><span class="text-accent">✓</span><span>${esc(x)}</span></li>`).join('')}</ul></div>` : ''}
+        <ul class="mt-5 space-y-3 text-sm leading-7 text-muted-foreground">${arr(job.responsibilities).map((x) => `<li class="flex gap-2"><span class="text-primary">•</span><span>${esc(x)}</span></li>`).join('')}</ul>
+        ${arr(job.achievements).length ? `<div class="mt-5 border-t border-border pt-5"><p class="text-xs font-bold uppercase tracking-wider text-primary">Selected impact</p><ul class="mt-2 space-y-2 text-muted-foreground">${arr(job.achievements).map((x) => `<li class="flex gap-2"><span class="text-accent">✓</span><span>${esc(x)}</span></li>`).join('')}</ul></div>` : ''}
         <div class="mt-5 flex flex-wrap gap-2">${arr(job.skills).map((x) => `<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">${esc(x)}</span>`).join('')}</div>
       </article>`).join('');
   }
@@ -112,10 +109,10 @@
     const projects = arr(data.projects).filter((project) => filter === 'all' || String(project.category || 'software').toLowerCase() === filter);
     $('projects-container').innerHTML = projects.map((project) => {
       const links = [project.url, project.github].filter(Boolean);
-      return `<article role="listitem" class="surface-card rounded-[1.75rem] p-6 shadow-card hover:shadow-card-hover transition-all">
+      return `<article role="listitem" class="surface-card rounded-xl p-6">
         <p class="section-kicker">${esc(project.category === 'cyber' ? 'Cybersecurity' : 'Software')}</p>
         <h3 class="mt-3 font-display text-2xl font-semibold">${esc(project.name)}</h3>
-        <p class="mt-3 leading-7 text-muted-foreground">${esc(project.description)}</p>
+        <p class="mt-3 max-w-prose leading-7 text-muted-foreground">${esc(project.description)}</p>
         <div class="mt-5 flex flex-wrap gap-2">${arr(project.tech).map((x) => `<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">${esc(x)}</span>`).join('')}</div>
         ${links.length ? `<div class="mt-5 flex flex-wrap gap-3">${links.map((url, index) => `<a class="text-sm font-bold text-primary hover:underline" target="_blank" rel="noopener" href="${esc(url)}">${index === 0 && project.url ? 'View project' : 'GitHub'}</a>`).join('')}</div>` : ''}
       </article>`;
@@ -203,8 +200,9 @@
 
       // Keep the public portfolio positioned for platform engineering roles.
       // The source profile is stored as an encrypted payload in profile.data.enc.js.
-      data.tagline = 'Platform Engineer | Cloud Infrastructure, Automation & Secure Systems';
-      data.about = 'Platform engineer focused on reliable platforms, infrastructure automation, secure system design, and dependable software delivery. Brings a backend engineering foundation across APIs, distributed services, cloud and DevOps tooling, cybersecurity, and technical assurance.';
+      data.tagline = 'Kubernetes · GitOps · Secure delivery';
+      data.heroValue = 'I design and operate the platforms that keep microservices reliable, deployable, and secure at scale.';
+      data.about = 'I build and operate reliable platforms for microservices, with a focus on Kubernetes, GitOps, automation, and secure delivery. My background spans backend engineering, distributed services, cloud tooling, cybersecurity, and technical assurance. I connect application engineering with the platform practices that make services easier to deploy, observe, and operate.';
       data.careerTracks = [
         { label: 'Platform Engineering' },
         { label: 'Cloud & DevOps' },
