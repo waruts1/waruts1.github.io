@@ -70,7 +70,7 @@
     $('tagline').textContent = data.tagline || '';
     $('hero-summary').textContent = data.heroValue || '';
     $('about-text').textContent = data.about || '';
-    $('contact-intro').textContent = 'For software engineering, cybersecurity, architecture, assurance, or delivery-focused work, get in touch.';
+    $('contact-intro').textContent = 'For platform engineering, Kubernetes, GitOps, and secure delivery conversations, get in touch.';
     $('footer-text').textContent = `© ${new Date().getFullYear()} ${data.name || ''}`;
 
     const highlights = arr(data.highlights);
